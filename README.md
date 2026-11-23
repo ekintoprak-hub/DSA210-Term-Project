@@ -34,7 +34,3 @@ what, when and how I photograph.
 
 ## Findings
 *Coming soon.*
-
-## Use of AI tools
-This project was developed with help from an AI assistant (Claude). Prompts and outputs are
-documented in `ai_usage.md`, as required by the course.
