@@ -6,3 +6,4 @@ scipy
 scikit-learn
 plotly
 reverse_geocoder
+astral
