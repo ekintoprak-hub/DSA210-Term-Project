@@ -53,8 +53,9 @@ except the big Baltic and Nordic loop.
 
 ![Route map](figures/route_map.png)
 
-Interactive versions: [`figures/route_map.html`](figures/route_map.html) and
-[`figures/trip_map.html`](figures/trip_map.html) (days per country).
+🗺️ **Interactive maps** (open in your browser and hover over the lines to see the cities):
+[Route map](https://ekintoprak-hub.github.io/DSA210-Term-Project/figures/route_map.html) ·
+[Days per country](https://ekintoprak-hub.github.io/DSA210-Term-Project/figures/trip_map.html)
 
 ## What time of day?
 On trips I photograph from the morning (peak 10:00–13:00), at home mostly in the afternoon and evening.
