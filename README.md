@@ -36,7 +36,7 @@ and fewer photos on the last day of a trip. For the strongest results I also rep
 | **Does a city get boring the second time?** | **Not for me.** In Amsterdam (5 visits) my photos per day went *up* until the 4th visit, when I saw Christmas there for the first time. | Case study, 9 visits, no test |
 | **Did I start chasing golden hour?** | **No.** Golden hour photos stayed around 8–10% of my home photos. | Sunrise/sunset from `astral`, p = 0.083 |
 | **Who did I travel with?** | Most photos when I travel **alone** (median 89.5/day vs 70 with family), but only a trend. | Kruskal-Wallis p = 0.112 |
-| **Can I predict photos per trip day?** | **No.** Day number, trip length, weekend and company do not beat a simple average. It depends on *where* I am, not on the calendar. | Linear regression, 5-fold CV: MAE 55.7 vs baseline 51.9 |
+| **Can I predict photos per trip day?** | **No.** Day number, trip length, weekend and company do not beat a simple average. It depends on *where* I am, not on the calendar. | Linear regression, 5-fold CV: MAE 55.2 vs baseline 51.9 |
 
 Not every test was significant, and I report those too: a result that does not work is still a result.
 
