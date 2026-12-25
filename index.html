@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Cities, One Camera · Ekin Toprak</title>
+<meta name="description" content="What 17,196 of my own photos say about how I see the places I live in and the places I visit. DSA 210 term project.">
+<style>
+  :root{
+    --bg:#FAF8F5; --paper:#FFFFFF; --ink:#1E2328; --ink2:#4A525A; --muted:#7A828A;
+    --line:#E6E1DA; --blue:#2C5F8A; --blue-soft:#A7BFD6; --orange:#E07A2E; --tint:#F1EDE7;
+    --serif: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:var(--blue)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  .narrow{max-width:720px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(250,248,245,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:22px;height:54px;overflow-x:auto;white-space:nowrap}
+  nav .brand{font-family:var(--serif);font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;margin-right:auto}
+  nav a.l{font-size:14px;color:var(--ink2);text-decoration:none}
+  nav a.l:hover{color:var(--blue)}
+
+  /* hero */
+  header{padding:88px 0 56px}
+  .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);font-weight:600;margin:0 0 14px}
+  h1{font-family:var(--serif);font-size:clamp(44px,7vw,82px);line-height:1.02;margin:0 0 22px;letter-spacing:-.01em}
+  .lede{font-size:clamp(19px,2.2vw,23px);color:var(--ink2);max-width:760px;margin:0}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:48px}
+  .stat{background:var(--paper);padding:22px 20px}
+  .stat b{display:block;font-family:var(--serif);font-size:38px;line-height:1.1;color:var(--blue)}
+  .stat span{font-size:14px;color:var(--muted)}
+
+  /* sections */
+  section{padding:72px 0;border-top:1px solid var(--line)}
+  h2{font-family:var(--serif);font-size:clamp(30px,4vw,42px);line-height:1.15;margin:0 0 16px;letter-spacing:-.005em}
+  h3{font-size:19px;margin:0 0 8px}
+  p{margin:0 0 16px}
+  .sub{color:var(--ink2);font-size:18px}
+  figure{margin:32px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+  figcaption{font-size:14px;color:var(--muted);margin-top:12px}
+
+  /* question cards */
+  .qs{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:34px}
+  .q{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px 26px 22px;position:relative}
+  .q .n{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+  .q h3{font-family:var(--serif);font-size:22px;line-height:1.25;margin:6px 0 14px;font-weight:600}
+  .ans{display:inline-block;font-weight:700;font-size:15px;padding:3px 12px;border-radius:999px;margin-bottom:12px}
+  .yes{background:#E3EDF5;color:var(--blue)} .no{background:#F7E6D8;color:#A6501A} .mix{background:var(--tint);color:var(--ink2)}
+  .q p{font-size:16px;color:var(--ink2);margin-bottom:12px}
+  .ev{font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px;margin:0}
+  .big{font-family:var(--serif);font-size:30px;color:var(--ink);line-height:1.1}
+
+  /* callout */
+  .callout{background:var(--blue);color:#fff;border-radius:16px;padding:34px 36px;margin-top:34px}
+  .callout p{color:#E4EDF5;margin:0}
+  .callout .big{color:#fff;display:block;margin-bottom:8px}
+
+  /* maps */
+  .tabs{display:flex;gap:8px;margin-top:28px}
+  .tab{font:600 14px var(--sans);border:1px solid var(--line);background:var(--paper);color:var(--ink2);padding:8px 16px;border-radius:999px;cursor:pointer}
+  .tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .mapbox{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .mapbox iframe{width:100%;height:640px;border:0;display:block}
+  .maplink{font-size:14px;margin-top:10px;color:var(--muted)}
+
+  /* two col */
+  .two{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+
+  /* more questions */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+  .mini{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .mini h3{font-size:16px;line-height:1.35}
+  .mini p{font-size:15px;color:var(--ink2);margin:0 0 10px}
+
+  /* evidence table */
+  table{width:100%;border-collapse:collapse;margin-top:26px;font-size:15px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--tint)}
+  tr:last-child td{border-bottom:0}
+  .ok{color:var(--blue);font-weight:700} .tr{color:#A6501A;font-weight:600}
+
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:26px}
+  .cols h3{font-family:var(--serif);font-size:20px}
+  .cols ul{padding-left:18px;margin:0;color:var(--ink2);font-size:15px}
+  .cols li{margin-bottom:6px}
+
+  footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--muted);font-size:14px}
+  .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:11px 20px;border-radius:999px;font-weight:600;font-size:15px;margin:0 10px 10px 0}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+
+  @media (max-width:820px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .qs,.two,.grid3,.cols{grid-template-columns:1fr}
+    .mapbox iframe{height:480px}
+    header{padding:56px 0 40px}
+    section{padding:56px 0}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Three Cities, One Camera</a>
+    <a class="l" href="#questions">Questions</a>
+    <a class="l" href="#story">The story</a>
+    <a class="l" href="#maps">Maps</a>
+    <a class="l" href="#ml">Machine learning</a>
+    <a class="l" href="#evidence">Evidence</a>
+    <a class="l" href="https://github.com/ekintoprak-hub/DSA210-Term-Project">GitHub ↗</a>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="wrap">
+    <p class="kicker">DSA 210 Term Project · Ekin Toprak</p>
+    <h1>Three Cities,<br>One Camera</h1>
+    <p class="lede">Before my Erasmus I almost never took photos in Istanbul. Then I lived in Enschede and Venice,
+      travelled to 25 countries, and came back as someone who opened a photography account.
+      I used the metadata of my own iPhone photos to test what really changed, and when.</p>
+    <div class="stats">
+      <div class="stat"><b>17,196</b><span>photos and videos from my own phones</span></div>
+      <div class="stat"><b>3</b><span>cities I lived in: Istanbul, Enschede, Venice</span></div>
+      <div class="stat"><b>33</b><span>trips with 59 stops</span></div>
+      <div class="stat"><b>25</b><span>countries</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="questions">
+  <div class="wrap">
+    <h2>Four questions about how I see places</h2>
+    <p class="sub narrow">Each question is about a feeling we all know: new places are exciting, and the place we live slowly disappears.
+      I tested each one with my own data, using one value per day.</p>
+
+    <div class="qs">
+      <article class="q">
+        <div class="n">Question 1</div>
+        <h3>Does my excitement fade during a trip?</h3>
+        <span class="ans no">No</span>
+        <p>On day 5 of a trip I take about as many photos as on day 1. Getting used to a place does not happen in a few days.</p>
+        <p class="ev">Spearman r = −0.06, p = 0.58 · 84 trip days</p>
+      </article>
+      <article class="q">
+        <div class="n">Question 2</div>
+        <h3>Does knowing I will leave make a place new again?</h3>
+        <span class="ans yes">Yes, over weeks</span>
+        <p><span class="big">13×</span> more photos in my last weeks in Venice than in the middle weeks, when I explored side streets with friends.</p>
+        <p class="ev">Mann-Whitney U, p<sub>holm</sub> = 0.0003 · a random last-weeks day beats a middle-weeks day 81% of the time</p>
+      </article>
+      <article class="q">
+        <div class="n">Question 3</div>
+        <h3>Does the place I live become invisible?</h3>
+        <span class="ans yes">Yes</span>
+        <p>On normal days in Enschede I took <b>no photos at all 85% of the time</b>. Almost all my Twente photos come from trips.</p>
+        <p class="ev">Kruskal-Wallis across 4 places, p<sub>holm</sub> = 1.8 × 10⁻¹⁷</p>
+      </article>
+      <article class="q">
+        <div class="n">Question 4</div>
+        <h3>Did Erasmus make me a photographer?</h3>
+        <span class="ans yes">Yes</span>
+        <p>Summers at home went from <b>0.9</b> to <b>19.0</b> photos per day. Comparing the same season, so it is not just summer.</p>
+        <p class="ev">Mann-Whitney U, p<sub>holm</sub> = 3.8 × 10⁻⁷ · +18.1 photos/day, 95% CI [11.9, 25.0]</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="wrap">
+    <h2>The story in one chart</h2>
+    <p class="sub narrow">Photos per day on days I was at home in Istanbul, month by month. Before Erasmus my camera almost never came out.
+      After I came back there was an "Erasmus afterglow", a quiet winter, and then a new high after I opened my photography account.</p>
+    <figure>
+      <img src="figures/main_story.png" alt="Bar chart of average photos per day at home by month, before and after Erasmus">
+      <figcaption>Trips removed. Grey area: Erasmus. Dashed lines: my average before (1.3/day) and after (10.6/day).</figcaption>
+    </figure>
+
+    <figure>
+      <img src="figures/before_after.png" alt="Four small charts comparing before and after Erasmus">
+      <figcaption>One value per day, home days only. Under each panel: the honest test result after correcting for 11 tests.</figcaption>
+    </figure>
+
+    <div class="callout">
+      <span class="big">More photos, not only better photos.</span>
+      <p>Opening my photography account made me take more photos, but Apple's aesthetic scores did not change with the same phone
+        (0.475 → 0.478, p = 0.30). The jump in quality happened around Erasmus, when I also got a new phone, so I can't claim it was only my skill.</p>
+    </div>
+  </div>
+</section>
+
+<section id="days">
+  <div class="wrap">
+    <h2>Every day of my life in photos</h2>
+    <p class="sub narrow">Each square is one day; darker means more photos. The dark streaks are trips: Berlin to Munich, Paris, Brussels to Madrid,
+      the Baltic and Nordic loop. Look at spring 2024: before Erasmus, Istanbul was almost completely white.</p>
+    <figure>
+      <img src="figures/calendar_heatmap.png" alt="Calendar heatmap of photos per day from June 2023 to November 2026">
+    </figure>
+  </div>
+</section>
+
+<section id="maps">
+  <div class="wrap">
+    <h2>Where Erasmus took me</h2>
+    <p class="sub narrow">Every trip as a loop from the city I lived in. From Enschede I went far across Europe; from Venice I mostly stayed in Italy,
+      except one big loop to the north. Hover over the lines to see the cities.</p>
+
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-src="figures/route_map.html">Routes</button>
+      <button class="tab" role="tab" aria-selected="false" data-src="figures/trip_map.html">Days per country</button>
+    </div>
+    <div class="mapbox">
+      <iframe id="map" src="figures/route_map.html" title="Interactive map of my Erasmus trips"></iframe>
+    </div>
+    <p class="maplink">Public city-centre coordinates, not my GPS data. <a id="maplink" href="figures/route_map.html">Open the map full screen ↗</a></p>
+  </div>
+</section>
+
+<section id="time">
+  <div class="wrap two">
+    <div>
+      <h2>Morning explorer, evening local</h2>
+      <p class="sub">On trips I start early and most photos are taken between <b>10:00 and 13:00</b>; after 18:00 there are almost none.
+        At home my photos come later, in the afternoon and evening.</p>
+      <p class="sub">And no, I did not start chasing golden hour: it stayed around 8–10% of my home photos (p = 0.083).</p>
+    </div>
+    <figure style="margin:0">
+      <img src="figures/clock_chart.png" alt="Clock chart showing the share of photos in each hour on trip days and home days">
+    </figure>
+  </div>
+</section>
+
+<section id="ml">
+  <div class="wrap">
+    <h2>Can a model guess where I am, just from how I use my camera?</h2>
+    <p class="sub narrow">I gave a model only my camera habits for each day (how many photos, share of videos, first and last hour, active hours, weekend)
+      and <b>no</b> GPS, country or time zone, because that would give away the answer.</p>
+    <div class="qs">
+      <article class="q">
+        <div class="n">Result</div>
+        <h3>Trips: yes. Which city I live in: no.</h3>
+        <p><span class="big">71.8%</span> accuracy with a random forest, against a 62.5% baseline that always says "home" (5-fold cross-validation).</p>
+        <p>But in my test set the model found <b>0 of 18</b> exchange-city days: a normal day in Venice looks exactly like a normal day in Istanbul.
+          This supports Question 3 in a second, independent way.</p>
+        <p class="ev">Macro F1 0.49 · balanced class weights made it worse (0.40 accuracy)</p>
+      </article>
+      <article class="q">
+        <div class="n">What matters most</div>
+        <h3>Not how many photos, but how long through the day.</h3>
+        <p>The decision tree uses <b>active hours</b> for 76% of its decisions: on trips I take photos all day long, at home only in one moment.</p>
+        <p>A regression that tries to predict photos per trip day from the calendar (day number, trip length, company) does <b>not</b> beat a simple average.
+          What I photograph depends on where I am, not on the date.</p>
+        <p class="ev">Linear regression MAE 55.2 vs baseline 51.9</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="more">
+  <div class="wrap">
+    <h2>More things I tested</h2>
+    <p class="sub narrow">Not every test worked out, and I report those too: a result that does not work is still a result.</p>
+    <div class="grid3">
+      <div class="mini"><h3>Places or people?</h3><p><b>Places.</b> 93% of trip photos have no faces. At home, photos with people dropped after Erasmus (49.5% → 32.9% per day).</p><p class="ev">trend · p<sub>holm</sub> = 0.107</p></div>
+      <div class="mini"><h3>What do I photograph?</h3><p><b>Architecture:</b> two thirds of my Erasmus photos. At home 28% → 47% of photos, but the same share on an average day: it comes from photo-walk days.</p><p class="ev">Apple scene labels · per day p = 0.15</p></div>
+      <div class="mini"><h3>Does a city get boring?</h3><p><b>Not for me.</b> In Amsterdam my photos went up with every visit until the 4th, when I saw Christmas there for the first time.</p><p class="ev">case study · 5 visits</p></div>
+      <div class="mini"><h3>Who do I travel with?</h3><p>Most photos when I travel <b>alone</b> (median 89.5/day vs 70 with family), but only a trend.</p><p class="ev">Kruskal-Wallis p = 0.112</p></div>
+      <div class="mini"><h3>Does the last trip day count?</h3><p>The last day of a trip has about half the photos of middle days, because it is a travel day.</p><p class="ev">p = 0.025 · not robust after Holm</p></div>
+      <div class="mini"><h3>Did my photos get better?</h3><p>After Erasmus, yes (0.43 → 0.475). After opening my account with the same phone, no.</p><p class="ev">p<sub>holm</sub> = 0.0008 vs p = 0.30</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="evidence">
+  <div class="wrap">
+    <h2>How sure am I?</h2>
+    <p class="sub narrow">I ran 11 planned tests, so some could be "significant" by chance (about a 43% chance of at least one false positive).
+      After Holm's correction, these are the results that stay strong.</p>
+    <table>
+      <thead><tr><th>Finding</th><th>p (Holm)</th><th>Effect</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>The four places I lived are different</td><td>1.8 × 10⁻¹⁷</td><td>85% vs 40% days without photos</td><td class="ok">Robust</td></tr>
+        <tr><td>More photos at home in summers after Erasmus</td><td>3.8 × 10⁻⁷</td><td>+18.1/day, CI [11.9, 25.0]</td><td class="ok">Robust</td></tr>
+        <tr><td>Last weeks in Venice &gt; middle weeks</td><td>0.0003</td><td>+24.0/day, P(A&gt;B) = 81%</td><td class="ok">Robust</td></tr>
+        <tr><td>Higher aesthetic scores after Erasmus</td><td>0.0008</td><td>+0.045, CI [0.019, 0.069]</td><td class="ok">Robust (new phone)</td></tr>
+        <tr><td>Fewer people in home photos after Erasmus</td><td>0.107</td><td>49.5% → 32.9%</td><td class="tr">Trend</td></tr>
+        <tr><td>Fewer photos on the last day of a trip</td><td>0.151</td><td>54.5 vs 105.5/day</td><td class="tr">Trend</td></tr>
+      </tbody>
+    </table>
+
+    <div class="cols">
+      <div>
+        <h3>Data</h3>
+        <ul>
+          <li>My own macOS Photos library (Photos.sqlite and its search index)</li>
+          <li>Only my iPhone 14 Plus and 16 Plus, so photos from friends are removed</li>
+          <li>My own trip lists, checked against photo dates</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Methods</h3>
+        <ul>
+          <li>Non-parametric tests on one value per day</li>
+          <li>Same-season comparison against seasonality</li>
+          <li>Holm correction, effect sizes, bootstrap CIs</li>
+          <li>Classification and regression with baselines and cross-validation</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Privacy and limits</h3>
+        <ul>
+          <li>Raw data and GPS never leave my computer; only aggregates are shown</li>
+          <li>Faces: only the number, never who</li>
+          <li>One person's data; a new phone in Feb 2025; differences, not proof of cause</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="btn" href="https://github.com/ekintoprak-hub/DSA210-Term-Project">Read the full project on GitHub</a>
+    <a class="btn ghost" href="https://github.com/ekintoprak-hub/DSA210-Term-Project/blob/main/notebooks/02_eda.ipynb">Analysis notebook</a>
+    <p style="margin-top:18px">Ekin Toprak · DSA 210 Introduction to Data Science · Sabancı University · 2026</p>
+  </div>
+</footer>
+
+<script>
+  // switch between the two interactive maps
+  var tabs = document.querySelectorAll(".tab");
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      tabs.forEach(function (o) { o.setAttribute("aria-selected", "false"); });
+      t.setAttribute("aria-selected", "true");
+      document.getElementById("map").src = t.dataset.src;
+      document.getElementById("maplink").href = t.dataset.src;
+    });
+  });
+</script>
+</body>
+</html>
