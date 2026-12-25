@@ -1,6 +1,8 @@
 # Three Cities, One Camera 📸
 ### What 17,196 photos say about how I see the places I live in and the places I visit
 
+🌐 **[Open the interactive project website](https://ekintoprak-hub.github.io/DSA210-Term-Project/)** · the short visual version of this project, with interactive maps
+
 Before my Erasmus I almost never took photos in Istanbul. Then I lived in Enschede (University of Twente)
 and Venice (Venice International University), travelled to 25 countries, and came back as someone
 who opened a photography account. In this project I use the metadata of my own iPhone photos to test
