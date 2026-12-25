@@ -111,6 +111,8 @@ from Apple's search index. The maps use public city-centre coordinates, not my G
 - My trip lists and the "who I travelled with" information are written from memory (but checked against the photo dates).
 - Apple's face counts, scene labels and aesthetic scores come from Apple's own models, so they can be wrong
   (for example, a statue can count as a face). The themes also depend on which labels I put in each theme.
+- In machine learning I split days randomly, but days from the same trip are similar, so the results
+  may be a little too optimistic. Splitting by trip or by time would be a stricter test.
 
 ## How to run
 1. Install the libraries: `pip install -r requirements.txt`
